@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AI Influencer Game Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3d84f5",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101722"
+            },
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px"
+            }
+          }
+        }
+      };
+    </script>
+  </head>
+  <body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex h-screen w-full flex-col overflow-hidden">
+      <header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md z-10">
+        <div class="flex items-center gap-4">
+          <div class="text-primary"><span class="material-symbols-outlined text-3xl">smart_toy</span></div>
+          <h2 class="text-xl font-bold tracking-tight bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">AI Influencer Game</h2>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full border border-primary/20">
+            <span class="material-symbols-outlined text-primary text-xl">favorite</span>
+            <span id="topLikes" class="font-bold text-primary">0</span>
+          </div>
+          <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-10 w-10 border-2 border-primary/50" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRGdiNicOMzH4-NyYns6HQXi9aCFdkVqS9zXzLNnaGH7cZcn82YUCL1tCNxTSgIz17y2WyUq6C4_LGLmwBxpU_HVQOirJpiDwV8xKgjhCCNuPtkQLktDbvxz3N0yo-VhFm47EzI4buV2fBG_SgYGKj-BQNmjW7VGlxOB1ADBTm6WoEMiSV7eTf8vN0DaX5MWELiGf0gSa99GVKg4R3nUA99jCz--LWIQDT-pTtGb3dbWGat2rDOGgMmAfc50urJ7t6pKLYUwJ0WVE')"></div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside class="w-64 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white/30 dark:bg-slate-900/30 backdrop-blur-sm p-4 h-full">
+          <div class="flex items-center gap-3 p-4 mb-6 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700">
+            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 ring-2 ring-primary" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9L4BK-v6C5hN30qKlWgYeD7ogXKILuoJKblIXeM-xJ38isKO3G7-zMzUN5UGci0w12OXgtlcn59InXqMrCT_7CefLRPrdKZ0-S4_dI4qVBQgqsGvkpc8J1MQ7O3t1YOuU20qc0mBNIkX8ShyPARgei1FivQOwMMbi8tm5CkK1IHaqKRhO5emtRN_MGnEuuLH-nEsshCQ8O2e9prr7upiyYMCggiXigJ07GAl7i40VSzymG1w0FrF2zLsdJapIpVNWSLlynhGp4mo')"></div>
+            <div class="flex flex-col">
+              <h1 class="font-bold text-sm">Studio Dashboard</h1>
+              <p id="sideLevel" class="text-primary text-xs font-semibold">Level 0 Influencer</p>
+            </div>
+          </div>
+          <nav class="flex flex-col gap-2 flex-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/20 text-primary font-medium" href="#"><span class="material-symbols-outlined">home</span><span>Home</span></a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium" href="#"><span class="material-symbols-outlined">notifications</span><span>Notifications</span><span id="notificationBadge" class="ml-auto bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span></a>
+          </nav>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-full overflow-y-auto p-6">
+          <div class="max-w-4xl mx-auto w-full space-y-6">
+            <div class="bg-white/40 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-lg">
+              <div class="relative w-full aspect-[21/9] bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtKtPUJkZCbC9xs3h0wV2HEBn4Jk4lUNqFx3BOd6XlnmT7gastweMgAxcnzNmJMJu_zPu-RWz0oCj6_E5xFjOzsOkR5N3_sX78leKzQvDmDUfPnZmgO6L23ovZwbeRD9zRI4BQG5FZJ735XPrub1-fBTLfsC0QBGsi81Fmw48tstmsFqKbRJKOojFDu3inzqVYXT0E8Zko3w83Z9vXsBBD7IaNiVp65lFSyXrj-uRRoVJKnGFraMRhDVRbcW0Ubd8nZuxblQHtUV0')">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full flex flex-col md:flex-row items-end justify-between gap-4">
+                  <div class="text-white">
+                    <h2 class="text-2xl font-bold mb-1">Ready to go viral?</h2>
+                    <p class="text-slate-300 text-sm">Click post to grow followers, trigger buzz, and optimize upgrades.</p>
+                  </div>
+                  <button id="postBtn" class="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white font-bold rounded-full shadow-[0_0_15px_rgba(61,132,245,0.5)] transition-all transform hover:scale-105">
+                    <span class="material-symbols-outlined">rocket_launch</span>
+                    <span>Post & Boost</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button id="upgradePost" class="text-left bg-white/40 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-xl p-4 hover:border-primary/60">
+                <p class="font-semibold">Upgrade Post Power</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">+0.5 per buy</p>
+                <p class="text-sm mt-2">Cost: <span id="costPost">100</span> followers</p>
+              </button>
+              <button id="upgradeAuto" class="text-left bg-white/40 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-xl p-4 hover:border-primary/60">
+                <p class="font-semibold">Buy Auto Poster</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">+1 auto poster</p>
+                <p class="text-sm mt-2">Cost: <span id="costAuto">500</span> followers</p>
+              </button>
+              <button id="upgradeViral" class="text-left bg-white/40 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-xl p-4 hover:border-primary/60">
+                <p class="font-semibold">Upgrade Viral Chance</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">+1% buzz chance</p>
+                <p class="text-sm mt-2">Cost: <span id="costViral">1000</span> followers</p>
+              </button>
+            </div>
+
+            <div class="bg-white/40 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-lg">
+              <div class="flex items-center gap-2 mb-6">
+                <span class="material-symbols-outlined text-primary animate-pulse">sensors</span>
+                <h3 class="text-lg font-bold">Live Feed</h3>
+              </div>
+              <div id="liveFeed" class="space-y-4"></div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="w-72 flex flex-col border-l border-slate-200 dark:border-slate-800 bg-white/30 dark:bg-slate-900/30 backdrop-blur-sm p-6 h-full overflow-y-auto">
+          <h3 class="text-lg font-bold mb-6 text-slate-800 dark:text-slate-200">Influencer Stats</h3>
+          <div class="flex flex-col gap-4">
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+              <p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Followers</p>
+              <p id="followersValue" class="text-3xl font-bold mb-2">0</p>
+              <div class="flex items-center text-green-500 text-sm font-medium"><span class="material-symbols-outlined text-sm">trending_up</span><span id="followersDelta">+0/s</span></div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+              <p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Total Likes</p>
+              <p id="likesValue" class="text-3xl font-bold mb-2 text-rose-500">0</p>
+              <div class="flex items-center text-green-500 text-sm font-medium"><span class="material-symbols-outlined text-sm">trending_up</span><span id="engagementValue">ER 10.00%</span></div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+              <p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Game Stats</p>
+              <p class="text-sm">Posts: <span id="postsValue">0</span></p>
+              <p class="text-sm">Auto Posters: <span id="autoValue">0</span></p>
+              <p class="text-sm">Post Power: <span id="powerValue">1.0</span></p>
+              <p class="text-sm">Viral Chance: <span id="viralValue">1.0%</span></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      const state = {
+        followers: 0,
+        totalPosts: 0,
+        likes: 0,
+        level: 0,
+        engagementRate: 0.1,
+        autoPosters: 0,
+        postPower: 1,
+        viralChance: 0.01,
+        autoPower: 1,
+        scandalChance: 0.02,
+        postPowerLevel: 0,
+        viralUpgradeLevel: 0,
+        events: []
+      };
+
+      const comments = [
+        "尊すぎて無理……",
+        "マジで尊敬します！",
+        "え、まって……今日のビジュ、ガチで神すぎて息止まった😭✨",
+        "通知来た瞬間飛んできた！！（笑）マジで今日も世界一かっこいいわw",
+        "これもう国宝指定でしょ。全人類見るべき。異論は認めない",
+        "あーもう尊すぎて無理……😭🙏 生きててくれてありがとう",
+        "加工なしでこれとかマジ！？同じ人間とは思えないんだけど😂🔥",
+        "いつも投稿楽しみにしてます！君の言葉、マジで心に刺さるわ〜😭",
+        "一コメ狙ってたのに遅れたーー！！悔しいけど愛は負けない！w",
+        "え、ちょっと待って？カッコよすぎて画面割れたんだけど。弁償して？（笑）",
+        "ずっと推し続けます！！一生ついていくわ😭🚀",
+        "存在が罪。今日も今日とて優勝です🏆✨",
+        "マジでこの投稿最高すぎる！毎回学びとワクワクをありがとう🔥 次の投稿も待ち遠しいよ💖",
+        "あなたの視点ほんと刺さる…今回の話、今日の仕事にもすぐ使えるヒントが満載だわ🧠✨",
+        "編集がプロすぎて草ww こんなクオリティ、ファンとして誇らしいよ😂",
+        "このトーンいいね！親しみやすくて、難しい話題もすんなり理解できた😊",
+        "この意見、めっちゃ共感。あなたみたいに考えると新しい角度が見える🔥",
+        "今日の発表でモチベ上がった！私も始めてみる。ありがとうマジで👏",
+        "このシリーズ、ほんと継続してほしい。スピード感と信頼感が半端ない💯",
+        "ファン歴1ヶ月だけど、すでにファンの仲間入り！これからも追いかけるからね💪🔥",
+        "いつも投稿楽しみにしてる！まじで天才だと思うわ〜🔥",
+        "あなたの言葉にいつも励まされてます！次の投稿も待ちきれない笑",
+        "唯一無二の存在やで！ずっと応援してるし、これからもよろしく！🙌",
+        "もう神かと思った！次のライブ絶対見に行くわ〜✨",
+        "毎日チェックしてるけど、投稿が楽しすぎて仕事頑張れる！",
+        "あなたのセンスやばすぎ〜！マジでインフルエンサーの頂点やなｗ",
+        "フォローして良かった！これからも最高のコンテンツ待ってるわ💯",
+        "やっぱりあなたが一番やわ💕 ずっと付いて行きます！",
+        "あなたの投稿見て毎回笑ってる（笑）みんなに見せたい〜！",
+        "もう伝えきれんわ〜好きやで！これからもぶっ飛ばしてけー！🔥",
+        "わぁ、あなたの投稿いつも楽しみにしてる〜！😍",
+        "このビジュアル、最高じゃん！✨",
+        "ほんとこのスタイル、私も真似したい！🔥",
+        "いつも元気もらってるよ〜！ありがとう！💖",
+        "これ、めっちゃ参考になる〜！勉強になった！📚✨",
+        "あなたのセンス、ほんと素敵！尊敬！🥺",
+        "見てるだけで幸せになる〜！😊💫",
+        "新しいアイデア、いつも感動する！✨✨",
+        "次の投稿も楽しみにしてるね〜！🥳",
+        "あなたのファンでほんと良かった！これからも応援してるよ！💪🔥",
+        "きゃー！マジで毎日チェックしてるよ！通知来たら秒速で開いてるから！😭✨",
+        "もう、存在が神！推ししか勝たん！マジでいつも元気もらってる、ありがとう！💖",
+        "え、マジで？こんなことまでできるの！？天才すぎん？語彙力なくなるわ！🤯",
+        "わかる〜！その気持ちめっちゃわかる！共感しかないんだけど！マジで共鳴した！🙌",
+        "今日の投稿も最高かよ！またスクショしちゃったし！スマホのアルバムがスクショでいっぱいやで？😂",
+        "マジで〇〇さんのおかげで毎日が楽しい！マジ感謝しかない！🥺",
+        "いつもキラキラしてて、めっちゃ憧れる！私もこうなりたい〜！💪",
+        "はぁ〜、もう好き。語彙力崩壊。とにかく好き！これからもずっと応援してるからね！📣"
+      ]
+
+      const names = ["Alex123", "SarahFan", "GamerDude", "NovaJP", "MikaLive", "TechNeko"];
+
+      const fmt = (n) => {
+        if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(2)}B`;
+        if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
+        if (n >= 1_000) return `${(n / 1_000).toFixed(2)}K`;
+        return Math.floor(n).toString();
+      };
+
+      const random = (min, max) => Math.random() * (max - min) + min;
+
+      const addFeed = (user, text, color = "text-primary") => {
+        state.events.unshift({ user, text, color });
+        if (state.events.length > 14) state.events.pop();
+        const feed = document.getElementById("liveFeed");
+        feed.innerHTML = state.events
+          .map(
+            (e) => `
+          <div class="flex gap-4 items-start">
+            <div class="h-8 w-8 rounded-full bg-primary/20 shrink-0 flex items-center justify-center text-primary text-xs font-bold">${e.user[0]}</div>
+            <div class="bg-slate-100 dark:bg-slate-700 rounded-2xl rounded-tl-none px-4 py-2 max-w-[90%]">
+              <p class="text-xs font-bold ${e.color} mb-1">${e.user}</p>
+              <p class="text-sm">${e.text}</p>
+            </div>
+          </div>`
+          )
+          .join("");
+      };
+
+      const levelFromFollowers = (followers) => (followers > 0 ? Math.floor(Math.log10(followers)) : 0);
+      const engagementFromFollowers = (followers) => Math.max(0.01, 0.1 * (1 / Math.log10(followers + 10)));
+
+      const postCost = () => 100 * (state.postPowerLevel + 1);
+      const autoCost = () => 500 * (state.autoPosters + 1);
+      const viralCost = () => 1000 * (state.viralUpgradeLevel + 1);
+
+      const render = () => {
+        document.getElementById("followersValue").textContent = fmt(state.followers);
+        document.getElementById("likesValue").textContent = fmt(state.likes);
+        document.getElementById("topLikes").textContent = fmt(state.likes);
+        document.getElementById("postsValue").textContent = state.totalPosts;
+        document.getElementById("autoValue").textContent = state.autoPosters;
+        document.getElementById("powerValue").textContent = state.postPower.toFixed(1);
+        document.getElementById("viralValue").textContent = `${(state.viralChance * 100).toFixed(1)}%`;
+        document.getElementById("engagementValue").textContent = `ER ${(state.engagementRate * 100).toFixed(2)}%`;
+        document.getElementById("sideLevel").textContent = `Level ${state.level} Influencer`;
+        document.getElementById("followersDelta").textContent = `+${fmt(state.autoPosters * state.autoPower)}/s`;
+        document.getElementById("notificationBadge").textContent = state.events.length;
+
+        document.getElementById("costPost").textContent = postCost();
+        document.getElementById("costAuto").textContent = autoCost();
+        document.getElementById("costViral").textContent = viralCost();
+      };
+
+      const recalc = () => {
+        state.level = levelFromFollowers(state.followers);
+        state.engagementRate = engagementFromFollowers(state.followers);
+      };
+
+      const save = () => localStorage.setItem("aiInfluencerState", JSON.stringify(state));
+      const load = () => {
+        const raw = localStorage.getItem("aiInfluencerState");
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+        } catch {
+          // ignore invalid save
+        }
+      };
+
+      const handlePost = () => {
+        const gain = random(1, 10) * state.postPower * random(0.8, 1.5);
+        state.followers += gain;
+        state.likes += gain * state.engagementRate;
+        state.totalPosts += 1;
+
+        addFeed(names[Math.floor(Math.random() * names.length)], comments[Math.floor(Math.random() * comments.length)]);
+
+        if (Math.random() < state.viralChance) {
+          const viralMultiplier = random(5, 20);
+          const viralGain = state.followers * viralMultiplier;
+          state.followers += viralGain;
+          addFeed("SYSTEM", `🚀 BUZZ! +${fmt(viralGain)} followers`, "text-green-500");
+        }
+
+        if (Math.random() < state.scandalChance) {
+          const penalty = 0.05;
+          const lost = state.followers * penalty;
+          state.followers = Math.max(0, state.followers - lost);
+          addFeed("SYSTEM", `⚠️ Minor scandal! -${fmt(lost)} followers`, "text-rose-400");
+        }
+
+        recalc();
+        render();
+        save();
+      };
+
+      const buyUpgrade = (type) => {
+        if (type === "post") {
+          const cost = postCost();
+          if (state.followers < cost) return addFeed("SYSTEM", "Not enough followers for Post Power upgrade.", "text-amber-400");
+          state.followers -= cost;
+          state.postPower += 0.5;
+          state.postPowerLevel += 1;
+          addFeed("SYSTEM", "Post Power upgraded!", "text-purple-400");
+        }
+
+        if (type === "auto") {
+          const cost = autoCost();
+          if (state.followers < cost) return addFeed("SYSTEM", "Not enough followers for Auto Poster.", "text-amber-400");
+          state.followers -= cost;
+          state.autoPosters += 1;
+          addFeed("SYSTEM", "Auto Poster deployed!", "text-purple-400");
+        }
+
+        if (type === "viral") {
+          const cost = viralCost();
+          if (state.followers < cost) return addFeed("SYSTEM", "Not enough followers for Viral upgrade.", "text-amber-400");
+          state.followers -= cost;
+          state.viralChance = Math.min(0.5, state.viralChance + 0.01);
+          state.viralUpgradeLevel += 1;
+          addFeed("SYSTEM", "Viral chance increased!", "text-purple-400");
+        }
+
+        recalc();
+        render();
+        save();
+      };
+
+      document.getElementById("postBtn").addEventListener("click", handlePost);
+      document.getElementById("upgradePost").addEventListener("click", () => buyUpgrade("post"));
+      document.getElementById("upgradeAuto").addEventListener("click", () => buyUpgrade("auto"));
+      document.getElementById("upgradeViral").addEventListener("click", () => buyUpgrade("viral"));
+
+      load();
+      recalc();
+      addFeed("SYSTEM", "Game started. Click Post & Boost to begin!", "text-green-500");
+      render();
+
+      setInterval(() => {
+        const autoFollowers = state.autoPosters * state.autoPower;
+        state.followers += autoFollowers;
+        state.likes += autoFollowers * state.engagementRate;
+        recalc();
+        render();
+      }, 1000);
+
+      setInterval(save, 5000);
+      window.addEventListener("beforeunload", save);
+    </script>
+  </body>
+</html>
